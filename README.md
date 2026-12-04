@@ -40,10 +40,9 @@ The three highlight cards use neon line drawings (`src/components/NeonIcons.tsx`
 Drop `card-freeflow.webp`, `card-dj.webp` or `card-crawl.webp` (4:3) into
 `src/assets/` and that card switches to the photo automatically.
 
-## Turning the hostel links on
+## Hostel links
 
-All 23 cards show **COMING SOON**. On 17 Nov 2026 madmonkeyhostels.com had no
-New Year's event pages yet. In `src/data/properties.ts` either paste each page
-into `EVENT_PAGES` against the hostel id, or, if the pages share one slug
-pattern, set `EVENT_SLUG` and every hostel is built from
-`/tours-events/<EVENT_SLUG>-mad-monkey-<slug>`. Uluwatu's slug is `ulu-watu`.
+22 of the 23 cards link to their event page on madmonkeyhostels.com (live since
+4 Dec 2026). Bangkok and Phuket do not follow the usual slug. Kampot has no page
+yet and shows **COMING SOON**. To add it, put its URL in `EVENT_PAGES` in
+`src/data/properties.ts` under `kampot`.

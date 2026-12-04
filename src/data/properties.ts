@@ -13,53 +13,64 @@ export interface Property {
 export const COUNTRIES: CountryFilter[] = ['All', 'Cambodia', 'Indonesia', 'Laos', 'Philippines', 'Thailand', 'Vietnam']
 
 /**
- * ── TURNING THE LINKS ON ───────────────────────────────────────────────
- * Every card reads COMING SOON until its hostel has a URL here. On 17 Nov 2026
- * madmonkeyhostels.com had no New Year's event pages yet, so this starts empty.
- * Paste each page against the hostel id as it goes up, e.g.
- *   'siem-reap': 'https://madmonkeyhostels.com/tours-events/...',
- *
- * If the pages follow one slug pattern (Halloween was
- * /tours-events/halloween-party-mad-monkey-<slug>), set EVENT_SLUG and every
- * hostel without an entry in EVENT_PAGES is built from it. Watch the old
- * traps: Uluwatu's slug is "ulu-watu", Siargao has used a different prefix.
+ * Event pages, live since 4 Dec 2026. Each one was opened and its page title
+ * checked against the hostel. Bangkok and Phuket do not follow the usual slug.
+ * Kampot has no page, so it shows COMING SOON. Add it here when it goes up.
  */
-const EVENT_PAGES: Partial<Record<string, string>> = {}
+const EVENT_PAGES: Partial<Record<string, string>> = {
+  'koh-rong': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-koh-rong',
+  'koh-sdach': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-koh-sdach',
+  'phnom-penh': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-phnom-penh',
+  'siem-reap': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-siem-reap',
+  'gili-t': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-gili-trawangan',
+  'kuta-lombok': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-kuta-lombok',
+  'nusa-lembongan': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-nusa-lembongan',
+  uluwatu: 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-uluwatu',
+  'luang-prabang': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-luang-prabang',
+  'vang-vieng': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-vang-vieng',
+  dumaguete: 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-dumaguete',
+  manila: 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-manila',
+  'nacpan-beach': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-nacpan',
+  panglao: 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-panglao',
+  siargao: 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-siargao',
+  siquijor: 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-siquijor',
+  bangkok: 'https://madmonkeyhostels.com/tours-events/new-year-s-eve-party-2026',
+  'chiang-mai': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-chiang-mai',
+  pai: 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-pai',
+  phuket: 'https://madmonkeyhostels.com/tours-events/white-rooftop-and-pool-party-new-years-eve-2026-27',
+  hanoi: 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-hanoi',
+  'hoi-an': 'https://madmonkeyhostels.com/tours-events/new-year-s-party-mad-monkey-hoi-an',
+}
 
-/** e.g. 'new-years-eve-party' once the pattern is confirmed. Empty = off. */
-const EVENT_SLUG = ''
-
-const RAW: Array<[id: string, name: string, country: Country, slug: string]> = [
-  ['koh-rong', 'Koh Rong', 'Cambodia', 'koh-rong'],
-  ['koh-sdach', 'Koh Sdach', 'Cambodia', 'koh-sdach'],
-  ['phnom-penh', 'Phnom Penh', 'Cambodia', 'phnom-penh'],
-  ['siem-reap', 'Siem Reap', 'Cambodia', 'siem-reap'],
-  ['kampot', 'Kampot', 'Cambodia', 'kampot'],
-  ['gili-t', 'Gili T', 'Indonesia', 'gili-trawangan'],
-  ['kuta-lombok', 'Kuta Lombok', 'Indonesia', 'kuta-lombok'],
-  ['nusa-lembongan', 'Nusa Lembongan', 'Indonesia', 'nusa-lembongan'],
-  ['uluwatu', 'Uluwatu', 'Indonesia', 'ulu-watu'],
-  ['luang-prabang', 'Luang Prabang', 'Laos', 'luang-prabang'],
-  ['vang-vieng', 'Vang Vieng', 'Laos', 'vang-vieng'],
-  ['dumaguete', 'Dumaguete', 'Philippines', 'dumaguete'],
-  ['manila', 'Manila', 'Philippines', 'manila'],
-  ['nacpan-beach', 'Nacpan Beach', 'Philippines', 'nacpan'],
-  ['panglao', 'Panglao', 'Philippines', 'panglao'],
-  ['siargao', 'Siargao', 'Philippines', 'siargao'],
-  ['siquijor', 'Siquijor', 'Philippines', 'siquijor'],
-  ['bangkok', 'Bangkok', 'Thailand', 'bangkok'],
-  ['chiang-mai', 'Chiang Mai', 'Thailand', 'chiang-mai'],
-  ['pai', 'Pai', 'Thailand', 'pai'],
-  ['phuket', 'Phuket', 'Thailand', 'phuket'],
-  ['hanoi', 'Hanoi', 'Vietnam', 'hanoi'],
-  ['hoi-an', 'Hoi An', 'Vietnam', 'hoi-an'],
+const RAW: Array<[id: string, name: string, country: Country]> = [
+  ['koh-rong', 'Koh Rong', 'Cambodia'],
+  ['koh-sdach', 'Koh Sdach', 'Cambodia'],
+  ['phnom-penh', 'Phnom Penh', 'Cambodia'],
+  ['siem-reap', 'Siem Reap', 'Cambodia'],
+  ['kampot', 'Kampot', 'Cambodia'],
+  ['gili-t', 'Gili T', 'Indonesia'],
+  ['kuta-lombok', 'Kuta Lombok', 'Indonesia'],
+  ['nusa-lembongan', 'Nusa Lembongan', 'Indonesia'],
+  ['uluwatu', 'Uluwatu', 'Indonesia'],
+  ['luang-prabang', 'Luang Prabang', 'Laos'],
+  ['vang-vieng', 'Vang Vieng', 'Laos'],
+  ['dumaguete', 'Dumaguete', 'Philippines'],
+  ['manila', 'Manila', 'Philippines'],
+  ['nacpan-beach', 'Nacpan Beach', 'Philippines'],
+  ['panglao', 'Panglao', 'Philippines'],
+  ['siargao', 'Siargao', 'Philippines'],
+  ['siquijor', 'Siquijor', 'Philippines'],
+  ['bangkok', 'Bangkok', 'Thailand'],
+  ['chiang-mai', 'Chiang Mai', 'Thailand'],
+  ['pai', 'Pai', 'Thailand'],
+  ['phuket', 'Phuket', 'Thailand'],
+  ['hanoi', 'Hanoi', 'Vietnam'],
+  ['hoi-an', 'Hoi An', 'Vietnam'],
 ]
 
-export const PROPERTIES: Property[] = RAW.map(([id, name, country, slug]) => ({
+export const PROPERTIES: Property[] = RAW.map(([id, name, country]) => ({
   id,
   name,
   country,
-  url:
-    EVENT_PAGES[id] ??
-    (EVENT_SLUG ? `https://madmonkeyhostels.com/tours-events/${EVENT_SLUG}-mad-monkey-${slug}` : ''),
+  url: EVENT_PAGES[id] ?? '',
 }))
